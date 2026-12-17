@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auction night</title>
+<title>Gully to Glory</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ header p{margin:0 0 22px;max-width:60ch;opacity:.9}
 .lg[aria-pressed=true]{background:#fff;color:var(--pitch2);border-color:var(--gold)}
 </style>
 <header><div class="wrap">
-  <div class="brand"><b>AUCTION NIGHT</b><div class="lvl" title="Your level"><span class="n" id="lvN">1</span><span><span id="lvT">Gully rookie</span><span class="xb"><i id="lvB"></i></span></span></div></div>
+  <div class="brand"><b>GULLY TO GLORY</b><div class="lvl" title="Your level"><span class="n" id="lvN">1</span><span><span id="lvT">Gully rookie</span><span class="xb"><i id="lvB"></i></span></span></div></div>
   <h1>What would franchises pay for you?</h1>
   <p>Pick a league, build your player card, then go under the hammer. Earn XP, unlock badges and see where you rank against your friends.</p>
   <div class="leagues" id="leagues" role="group" aria-label="League"></div>
@@ -372,7 +372,7 @@ footer p{margin:0 0 8px;max-width:90ch}
   <p>Just for fun — no franchise has actually scouted you. Yet.</p>
 </div></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <canvas id="fx" style="position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%"></canvas>
 
 <script>
@@ -885,8 +885,8 @@ function renderFriends(rows,shared){
 }
 /* ---------- shared leaderboard (Supabase) ---------- */
 // Paste your Supabase details here (Project Settings → API).
-const SUPABASE_URL="";        // e.g. https://abcdxyz.supabase.co
-const SUPABASE_ANON_KEY="";   // the "anon public" key — safe to put in a web page
+const SUPABASE_URL="https://hncinpfudtlkdunnpcdy.supabase.co";        // e.g. https://abcdxyz.supabase.co
+const SUPABASE_ANON_KEY="sb_publishable_WTlN0ggo-9dj4mDYhN215g_7DUyNfAH";   // the "anon public" key — safe to put in a web page
 let NOTE="Leaderboard isn't connected yet, so this shows your own best sale on this device.";
 function playerId(){try{let v=localStorage.getItem("auctionNight.pid");if(!v){v=crypto.randomUUID();localStorage.setItem("auctionNight.pid",v)}return v}catch(e){return null}}
 async function sha(t){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
