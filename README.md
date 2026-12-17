@@ -1,46 +1,26 @@
-# Auction night
+# Gully to Glory
 
-A cricket auction game: build a player card, go under the hammer in PSL, IPL, ILT20 or SA20, earn XP and badges, and climb a shared leaderboard.
+A cricket auction game: build your player card, pick a league, and go under the hammer.
 
-## Going live
+**Play:** https://kumailrizvi.github.io/gully-to-glory/
 
-About 10 minutes, all free tiers.
+- 10 leagues: PSL 2026 and 2025, IPL 2026, ILT20, SA20, The Hundred, Women's Hundred, BBL, BPL and WPL 2026, using real base prices, bands and records
+- Live bidding with an auctioneer voice and gavel (sound can be switched off), pre-auction events, and a daily twist
+- Your own jersey and player card, saveable as an image to share
+- XP, levels, badges and daily streaks
+- Shared leaderboard, a real-players comparison and a hall of shame
 
-## 1. Supabase (the leaderboard)
-1. Go to supabase.com and create a new project (any name, pick a region near your friends).
-2. Open **SQL Editor → New query**, paste everything in `supabase-setup.sql`, press **Run**.
-3. Open **Project Settings → API** and copy two things:
-   - **Project URL** (looks like `https://abcdxyz.supabase.co`)
-   - **anon public** key (a long string starting `eyJ…`). It's designed to be public, so it's safe in a web page.
+## Files
+| File | What it is |
+|---|---|
+| `index.html` | The whole game |
+| `og.png` | Preview image shown when the link is shared |
+| `supabase-setup.sql` | Leaderboard setup (run first) |
+| `supabase-update-v2.sql` | Hall of shame, spam limits and new leagues (run after setup) |
 
-## 2. Put the keys in the page
-Open `index.html` in any text editor, search for `SUPABASE_URL`, and fill in the two lines:
+## Leaderboard (Supabase)
+Run `supabase-setup.sql`, then `supabase-update-v2.sql`, in Supabase → SQL Editor. The page uses the project's **publishable** key, which is safe to be public; never commit the secret key.
 
-```js
-const SUPABASE_URL="https://abcdxyz.supabase.co";
-const SUPABASE_ANON_KEY="eyJ...";
-```
+To reset the board: `truncate public.leaderboard;`
 
-Save the file.
-
-## 3a. Host on GitHub Pages (free)
-1. Push these files to a **public** GitHub repo (or use **Add file → Upload files** on github.com).
-2. In the repo: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, pick `main` and `/ (root)`, press **Save**.
-3. After a minute your site is at `https://<your-username>.github.io/<repo-name>/`.
-
-To update it, commit a new `index.html`; Pages redeploys by itself.
-
-## 3b. Or host on Netlify
-1. Go to app.netlify.com/drop.
-2. Drag the folder containing `index.html` onto the page.
-3. You get a link like `https://something-random.netlify.app`. Send it to friends.
-
-Optional: sign up (free) so the site doesn't expire, then **Site configuration → Change site name** for a nicer link, e.g. `psl-auction-night.netlify.app`.
-
-To update the site later, drag the folder onto **Deploys** in your Netlify site.
-
-## Good to know
-- Each device keeps one leaderboard row: its best sale. A lower result never replaces it.
-- Nobody can edit or delete other people's scores. Someone technical could still post a fake score; it's banter, not banking.
-- To reset the board: SQL Editor → `truncate public.leaderboard;`
-- XP, badges and career stats stay in each person's browser.
+Just for fun — prices are estimates from each league's real numbers.

@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gully to Glory</title>
+<meta name="description" content="What would franchises pay for you? Build your player card, go under the hammer in PSL, IPL, The Hundred and more, and climb the leaderboard.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gully to Glory: what would franchises pay for you?">
+<meta property="og:description" content="Build your player card and go under the hammer in PSL, IPL, The Hundred, SA20, ILT20, BBL, BPL and WPL.">
+<meta property="og:url" content="https://kumailrizvi.github.io/gully-to-glory/">
+<meta property="og:image" content="https://kumailrizvi.github.io/gully-to-glory/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d5532">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23d7262e'/%3E%3Cpath d='M24 8c6 14 6 34 0 48M40 8c-6 14-6 34 0 48' stroke='%23fff' stroke-width='3' stroke-dasharray='4 3' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -29,6 +39,11 @@ header::before{content:"";position:absolute;inset:0;background:repeating-linear-
 header .wrap{position:relative}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .brand b{font-family:"Barlow Condensed";font-size:20px;letter-spacing:.3px}
+.hdr-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.snd{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;font-weight:600;cursor:pointer}
+.snd svg{width:18px;height:18px}
+.snd[aria-pressed=false]{opacity:.7}
+.stk{font-weight:700;color:var(--gold);margin-right:4px}
 .lvl{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.25);padding:6px 12px 6px 6px;border-radius:999px;font-size:14px}
 .lvl .n{background:var(--gold);color:#241800;font-family:"Barlow Condensed";font-weight:800;font-size:18px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
 .lvl .xb{width:90px;height:6px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
@@ -43,7 +58,7 @@ header p{margin:0 0 22px;max-width:60ch;opacity:.9}
 .lg[aria-pressed=true]{background:#fff;color:var(--pitch2);border-color:var(--gold)}
 </style>
 <header><div class="wrap">
-  <div class="brand"><b>GULLY TO GLORY</b><div class="lvl" title="Your level"><span class="n" id="lvN">1</span><span><span id="lvT">Gully rookie</span><span class="xb"><i id="lvB"></i></span></span></div></div>
+  <div class="brand"><b>GULLY TO GLORY</b><div class="hdr-r"><button type="button" class="snd" id="snd" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndW" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="sndT">Sound on</span></button><div class="lvl" title="Your level"><span class="n" id="lvN">1</span><span id="stk" class="stk"></span><span><span id="lvT">Gully rookie</span><span class="xb"><i id="lvB"></i></span></span></div></div></div>
   <h1>What would franchises pay for you?</h1>
   <p>Pick a league, build your player card, then go under the hammer. Earn XP, unlock badges and see where you rank against your friends.</p>
   <div class="leagues" id="leagues" role="group" aria-label="League"></div>
@@ -74,6 +89,8 @@ input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8p
 input[type=range]{width:100%;accent-color:var(--pitch);height:40px}
 .ck{display:flex;gap:10px;align-items:center;min-height:42px;font-weight:400;margin:0}
 .ck input{width:20px;height:20px;accent-color:var(--pitch);flex:none}
+.twist{border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:15px}
+.twist b{font-family:"Barlow Condensed";font-size:18px}
 .go{width:100%;min-height:58px;border:0;border-radius:12px;background:var(--red);color:#fff;font-family:"Barlow Condensed";font-weight:800;font-size:26px;cursor:pointer;box-shadow:0 6px 0 #9c141b;transition:transform .1s,box-shadow .1s}
 .go:active{transform:translateY(4px);box-shadow:0 2px 0 #9c141b}
 .go:disabled{opacity:.6;cursor:wait}
@@ -143,7 +160,7 @@ input[type=range]{width:100%;accent-color:var(--pitch);height:40px}
     <div class="bstyle" id="bstyle">
       <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#d7262e"/><path d="M9 4c2 5 2 11 0 16M15 4c-2 5-2 11 0 16" stroke="#fff" stroke-width="1.2" stroke-dasharray="1.5 1.5" fill="none"/></svg>Bowling style</h3>
       <div id="paceBox">
-        <div class="row"><span class="lbl">What does the ball do?</span><div class="chips" id="mv"></div></div>
+        <div class="row"><span class="lbl">What does the ball do? <em style="font-style:normal;color:var(--mute);font-weight:400">(pick any)</em></span><div class="chips" id="mv"></div></div>
         <div class="row"><span class="lbl">How fast? <em style="font-style:normal;color:var(--mute);font-weight:400">(km/h)</em></span><div class="chips" id="pc"></div></div>
       </div>
       <div id="spinBox">
@@ -173,8 +190,9 @@ input[type=range]{width:100%;accent-color:var(--pitch);height:40px}
     <label class="ck"><input type="checkbox" id="kit"> Own proper kit, not just a taped bat</label>
   </fieldset>
 
+  <div class="twist" id="twist"></div>
   <button class="go" id="go" type="submit">Go under the hammer</button>
-  <p class="hint" id="hint">Same answers in the same league always fetch the same price — no re-rolling.</p>
+  <p class="hint" id="hint">Same answers fetch the same price all day. Tomorrow brings a new twist.</p>
 </form>
 
 <style>
@@ -243,6 +261,9 @@ input[type=range]{width:100%;accent-color:var(--pitch);height:40px}
 .paddles span.on{opacity:1;transform:translateY(-6px)}
 .log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:3px;max-height:120px;overflow:hidden;font-size:14px;color:#c9d3cd}
 .log li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #1d2420;padding:2px 0}
+.news{align-self:flex-start;font-weight:700;font-size:15px;padding:5px 12px;border-radius:8px;animation:pop .4s}
+.news.up{background:#1d5e3b;color:#d9ffe9}
+.news.down{background:#7a1a1f;color:#ffe1e3}
 .stamp{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(42px,7vw,64px);color:var(--red);transform:rotate(-6deg);margin:6px 0 2px;align-self:flex-start;border:5px solid var(--red);border-radius:10px;padding:0 14px;animation:pop .35s ease-out}
 .stamp.sold{color:var(--ok);border-color:var(--ok)}
 @keyframes pop{from{transform:rotate(-6deg) scale(1.8);opacity:0}}
@@ -347,7 +368,7 @@ pre,.scroll{overflow-x:auto}
 .banter:empty{display:none}
 .sty{display:block;font-size:13px;color:var(--mute);font-weight:400}
 </style>
-      <div class="tabs" role="tablist"><button type="button" role="tab" id="tb_friends" aria-selected="true">Friends</button><button type="button" role="tab" id="tb_real" aria-selected="false">Real players</button></div>
+      <div class="tabs" role="tablist"><button type="button" role="tab" id="tb_friends" aria-selected="true">Friends</button><button type="button" role="tab" id="tb_real" aria-selected="false">Real players</button><button type="button" role="tab" id="tb_shame" aria-selected="false">Hall of shame</button></div>
       <p class="lede" style="margin-bottom:12px" id="lbLede">Everyone's best sale, in dollars.</p>
       <div class="banter" id="banter"></div>
       <div class="board"><table class="stack"><thead><tr><th>#</th><th>Player</th><th>Best sale</th><th style="text-align:right">US$</th></tr></thead><tbody id="lb"><tr><td colspan="4">Loading the board…</td></tr></tbody></table></div>
@@ -367,8 +388,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
 footer p{margin:0 0 8px;max-width:90ch}
 </style>
 <footer><div class="wrap">
-  <p><b>Real numbers used:</b> PSL 2026 base prices (Platinum 4.2 cr, Diamond 2.2 cr, Gold 1.1 cr, Silver 60 lakh), bid steps, and Naseem Shah's 8.65 cr record; PSL 2025 Platinum band ($130k–170k) and $220k top salaries; team salary cap $1.4m → $1.6m; IPL 2026 base prices and Cameron Green's ₹25.20 cr; ILT20 base prices ($10k–120k) and Andre Fletcher's $260k; SA20 reserve prices and Dewald Brevis's R16.5m.</p>
-  <p><b>Assumed:</b> PSL Emerging base (uses Silver's), PSL 2025 Diamond/Gold/Silver/Emerging salary bands (estimates from recent seasons), and bid steps for IPL, ILT20 and SA20. Exchange rates are rough: PKR 280, ₹89, R17.5 to the dollar.</p>
+  <p><b>Real numbers used:</b> The Hundred 2026 auction prices and base bands (men £31k–100k, women £15k–50k); WPL 2026 base prices (₹10–50 lakh) and auction prices; BBL|15 draft bands (Platinum A$360–420k, Gold A$300k, Silver A$200k, Bronze up to A$100k); BPL 2026 local and overseas category base prices and top buys. PSL 2026 base prices (Platinum 4.2 cr, Diamond 2.2 cr, Gold 1.1 cr, Silver 60 lakh), bid steps, and Naseem Shah's 8.65 cr record; PSL 2025 Platinum band ($130k–170k) and $220k top salaries; team salary cap $1.4m → $1.6m; IPL 2026 base prices and Cameron Green's ₹25.20 cr; ILT20 base prices ($10k–120k) and Andre Fletcher's $260k; SA20 reserve prices and Dewald Brevis's R16.5m.</p>
+  <p><b>Assumed:</b> how ratings map to each league's categories, bid steps for the newer leagues, the BBL Bronze floor, and GBP/AUD/BDT rates (£1 = $1.34, A$1 = $0.65, $1 = Tk125). PSL Emerging base (uses Silver's), PSL 2025 Diamond/Gold/Silver/Emerging salary bands (estimates from recent seasons), and bid steps for IPL, ILT20 and SA20. Exchange rates are rough: PKR 280, ₹89, R17.5 to the dollar.</p>
   <p>Just for fun — no franchise has actually scouted you. Yet.</p>
 </div></footer>
 
@@ -390,7 +411,7 @@ const LG={
    tiers:[{n:"Platinum",min:80,base:420,cap:950,c:"#d9dde3",k:"#111"},{n:"Diamond",min:66,base:220,cap:480,c:"#5cc4f5",k:"#06263a"},{n:"Gold",min:52,base:110,cap:260,c:"#ffb81c",k:"#2a1c00"},{n:"Silver",min:38,base:60,cap:150,c:"#9aa5a0",k:"#111"}],
    emerging:{n:"Emerging",base:60,cap:180,age:23,c:"#3ddc84",k:"#042412"},
    record:{v:865,who:"Naseem Shah"}},
- "psl-2025":{short:"PSL 2025",sub:"Draft · fixed bands",home:"Pakistan",model:"draft",
+ "psl-2025":{short:"PSL 2025",sub:"Draft · fixed bands",home:"Pakistan",model:"draft",cur:"dollars",
    teams:[["Islamabad United","#e2231a","islamabad"],["Karachi Kings","#1d6fd6","karachi"],["Lahore Qalandars","#22b14c","lahore"],["Multan Sultans","#1aa37a","multan"],["Peshawar Zalmi","#f6c200","peshawar"],["Quetta Gladiators","#7b3fb5","quetta"]],
    fmt:v=>"US$"+Math.round(v)+"k",usd:v=>v*1000,
    tiers:[{n:"Platinum",min:80,lo:130,hi:170,c:"#d9dde3",k:"#111"},{n:"Diamond",min:66,lo:60,hi:85,c:"#5cc4f5",k:"#06263a"},{n:"Gold",min:52,lo:40,hi:50,c:"#ffb81c",k:"#2a1c00"},{n:"Silver",min:38,lo:15,hi:25,c:"#9aa5a0",k:"#111"}],
@@ -401,16 +422,44 @@ const LG={
    fmt:v=>crore(v,"₹"),usd:v=>v*1e5/89,inc:v=>v<100?5:v<200?10:20,
    tiers:[{n:"Marquee",min:82,base:200,cap:2800,c:"#d9dde3",k:"#111"},{n:"Star",min:70,base:100,cap:1400,c:"#5cc4f5",k:"#06263a"},{n:"Capped",min:58,base:75,cap:600,c:"#ffb81c",k:"#2a1c00"},{n:"Squad",min:46,base:50,cap:300,c:"#9aa5a0",k:"#111"},{n:"Uncapped",min:36,base:30,cap:180,c:"#3ddc84",k:"#042412"}],
    record:{v:2520,who:"Cameron Green"}},
- "ilt20":{short:"ILT20",sub:"Auction · US$ · UAE",home:"UAE",model:"auction",
+ "ilt20":{short:"ILT20",sub:"Auction · US$ · UAE",home:"UAE",model:"auction",cur:"dollars",
    teams:[["MI Emirates","#004ba0",""],["Abu Dhabi Knight Riders","#5b2d8e","abu dhabi"],["Dubai Capitals","#e2231a","dubai"],["Desert Vipers","#b5123a",""],["Gulf Giants","#f58220",""],["Sharjah Warriorz","#1b75bc","sharjah"]],
    fmt:v=>"US$"+Math.round(v)+"k",usd:v=>v*1000,inc:v=>v<50?2.5:5,
    tiers:[{n:"Marquee",min:82,base:120,cap:290,c:"#d9dde3",k:"#111"},{n:"Established",min:68,base:80,cap:180,c:"#5cc4f5",k:"#06263a"},{n:"Senior",min:54,base:40,cap:110,c:"#ffb81c",k:"#2a1c00"},{n:"Squad",min:38,base:10,cap:60,c:"#9aa5a0",k:"#111"}],
    record:{v:260,who:"Andre Fletcher"}},
- "sa20":{short:"SA20",sub:"Auction · Rand",home:"South Africa",model:"auction",
+ "sa20":{short:"SA20",sub:"Auction · Rand",home:"South Africa",model:"auction",cur:"rand",
    teams:[["Pretoria Capitals","#1d4ed8","pretoria"],["Joburg Super Kings","#f9cd05","johannesburg|joburg"],["Durban's Super Giants","#00aeef","durban"],["MI Cape Town","#004ba0","cape town"],["Paarl Royals","#ea1a85","paarl"],["Sunrisers Eastern Cape","#f26522","gqeberha|port elizabeth"]],
    fmt:v=>v>=1000?"R"+tr(v/1000)+"m":"R"+Math.round(v)+"k",usd:v=>v*1000/17.5,inc:v=>v<1000?50:v<5000?100:250,
    tiers:[{n:"Headline",min:82,base:500,cap:18000,c:"#d9dde3",k:"#111"},{n:"Star",min:68,base:500,cap:6000,c:"#5cc4f5",k:"#06263a"},{n:"Squad",min:52,base:200,cap:2500,c:"#ffb81c",k:"#2a1c00"},{n:"Rookie",min:38,base:200,cap:800,c:"#9aa5a0",k:"#111"}],
-   record:{v:16500,who:"Dewald Brevis"}}
+   record:{v:16500,who:"Dewald Brevis"}},
+ "hundred":{short:"The Hundred",sub:"Auction · £ · men",home:"United Kingdom",model:"auction",cur:"pounds",
+   teams:[["Trent Rockets","#f05a28","nottingham"],["Southern Brave","#1f9e6e","southampton"],["Welsh Fire","#e2231a","cardiff"],["MI London","#004ba0","london"],["London Spirit","#0b2d6b","london"],["Sunrisers Leeds","#f26522","leeds"],["Birmingham Phoenix","#f7a400","birmingham"],["Manchester Super Giants","#00aeef","manchester"]],
+   fmt:v=>"£"+tr(v)+"k",usd:v=>v*1000*1.34,inc:v=>v<100?2.5:5,
+   tiers:[{n:"Marquee",min:82,base:100,cap:420,c:"#d9dde3",k:"#111"},{n:"Star",min:70,base:75,cap:260,c:"#5cc4f5",k:"#06263a"},{n:"Squad",min:56,base:50,cap:150,c:"#ffb81c",k:"#2a1c00"},{n:"Rookie",min:40,base:31,cap:80,c:"#9aa5a0",k:"#111"}],
+   record:{v:390,who:"James Coles"}},
+ "bbl":{short:"BBL",sub:"Draft · A$ · overseas bands",home:"Australia",model:"draft",cur:"dollars",
+   teams:[["Adelaide Strikers","#1d6fd6","adelaide"],["Brisbane Heat","#00b2a9","brisbane"],["Hobart Hurricanes","#6a2c91","hobart"],["Melbourne Renegades","#e2231a","melbourne"],["Melbourne Stars","#22b14c","melbourne"],["Perth Scorchers","#f26522","perth"],["Sydney Sixers","#e6007e","sydney"],["Sydney Thunder","#8dc63f","sydney"]],
+   fmt:v=>"A$"+Math.round(v)+"k",usd:v=>v*1000*.65,
+   tiers:[{n:"Platinum",min:80,lo:360,hi:420,c:"#d9dde3",k:"#111"},{n:"Gold",min:66,lo:300,hi:300,c:"#ffb81c",k:"#2a1c00"},{n:"Silver",min:52,lo:200,hi:200,c:"#9aa5a0",k:"#111"},{n:"Bronze",min:38,lo:50,hi:100,c:"#c58b3c",k:"#1d1206"}],
+   record:{v:420,who:"Platinum ceiling"}},
+ "bpl":{short:"BPL",sub:"Auction · Tk / US$",home:"Bangladesh",model:"auction",
+   teams:[["Rangpur Riders","#f6c200","rangpur"],["Chattogram Royals","#1d4ed8","chattogram|chittagong"],["Sylhet Titans","#e2231a","sylhet"],["Dhaka Capitals","#0b6b3a","dhaka"],["Rajshahi Warriors","#6a2c91","rajshahi"],["Noakhali Express","#f26522","noakhali"]],
+   fmt:v=>crore(v,"Tk"),usd:v=>v*1e5/125,inc:v=>v<50?1:v<100?2:5,
+   tiers:[{n:"Category A",min:82,base:50,cap:130,c:"#d9dde3",k:"#111"},{n:"Category B",min:70,base:35,cap:100,c:"#5cc4f5",k:"#06263a"},{n:"Category C",min:58,base:22,cap:60,c:"#ffb81c",k:"#2a1c00"},{n:"Category D",min:48,base:18,cap:40,c:"#9aa5a0",k:"#111"},{n:"Category E",min:40,base:14,cap:28,c:"#c58b3c",k:"#1d1206"},{n:"Category F",min:36,base:11,cap:20,c:"#3ddc84",k:"#042412"}],
+   record:{v:110,who:"Mohammad Naim"},
+   ovs:{cur:"dollars",fmt:v=>"US$"+Math.round(v)+"k",usd:v=>v*1000,inc:()=>1,
+     tiers:[{n:"Overseas A",min:82,base:35,cap:60,c:"#d9dde3",k:"#111"},{n:"Overseas B",min:70,base:25,cap:40,c:"#5cc4f5",k:"#06263a"},{n:"Overseas C",min:58,base:20,cap:30,c:"#ffb81c",k:"#2a1c00"},{n:"Overseas D",min:48,base:15,cap:22,c:"#9aa5a0",k:"#111"},{n:"Overseas E",min:38,base:10,cap:15,c:"#c58b3c",k:"#1d1206"}],
+     record:{v:55,who:"Dasun Shanaka"}}},
+ "wpl-2026":{short:"WPL 2026",sub:"Auction · ₹ · women",home:"India",model:"auction",ban:["Pakistan"],
+   teams:[["Mumbai Indians","#004ba0","mumbai"],["Royal Challengers Bengaluru","#d1171b","bengaluru|bangalore"],["Delhi Capitals","#17479e","delhi"],["Gujarat Giants","#f58220","ahmedabad"],["UP Warriorz","#6a1b9a","lucknow"]],
+   fmt:v=>crore(v,"₹"),usd:v=>v*1e5/89,inc:v=>v<100?5:10,
+   tiers:[{n:"Marquee",min:82,base:50,cap:360,c:"#d9dde3",k:"#111"},{n:"Star",min:70,base:40,cap:200,c:"#5cc4f5",k:"#06263a"},{n:"Capped",min:58,base:30,cap:110,c:"#ffb81c",k:"#2a1c00"},{n:"Squad",min:46,base:20,cap:60,c:"#9aa5a0",k:"#111"},{n:"Uncapped",min:36,base:10,cap:40,c:"#3ddc84",k:"#042412"}],
+   record:{v:320,who:"Deepti Sharma"}},
+ "hundred-w":{short:"Women's Hundred",sub:"Auction · £ · women",home:"United Kingdom",model:"auction",cur:"pounds",
+   teams:[["Trent Rockets","#f05a28","nottingham"],["Southern Brave","#1f9e6e","southampton"],["Welsh Fire","#e2231a","cardiff"],["MI London","#004ba0","london"],["London Spirit","#0b2d6b","london"],["Sunrisers Leeds","#f26522","leeds"],["Birmingham Phoenix","#f7a400","birmingham"],["Manchester Super Giants","#00aeef","manchester"]],
+   fmt:v=>"£"+tr(v)+"k",usd:v=>v*1000*1.34,inc:v=>v<50?2.5:5,
+   tiers:[{n:"Marquee",min:82,base:50,cap:230,c:"#d9dde3",k:"#111"},{n:"Star",min:70,base:37.5,cap:150,c:"#5cc4f5",k:"#06263a"},{n:"Squad",min:56,base:27.5,cap:80,c:"#ffb81c",k:"#2a1c00"},{n:"Rookie",min:40,base:15,cap:45,c:"#9aa5a0",k:"#111"}],
+   record:{v:210,who:"Beth Mooney & Sophie Devine"}}
 };
 const KEYS=Object.keys(LG);
 
@@ -446,7 +495,7 @@ const chip=(name,id,t,b,on,type="radio")=>`<label><input type="${type}" name="${
 const VENUE=[["Club hard-ball",3,"Proper turf, proper ball. Scouts take you seriously."],["Street tape-ball",0,"Where half of Pakistan's fast bowlers started."],["Tennis-ball",0,"Quick hands, big hitting, softer landings."],["Indoor only",-4,"Great reflexes and nets, but scouts will ask if you've ever played on a full-size ground."],["Bit of everything",1,"Adapts to any surface. Coaches like that."]];
 $("venues").innerHTML=VENUE.map(([t,b],i)=>chip("venue","vn_"+i,t,b,i===1)).join("");
 $("at").innerHTML=`<label><input type="radio" name="at" id="at_pace" value="pace" checked><span><svg viewBox="0 0 64 64" aria-hidden="true">${ICON.fast}</svg>Pace all-rounder</span></label><label><input type="radio" name="at" id="at_spin" value="spin"><span><svg viewBox="0 0 64 64" aria-hidden="true">${ICON.spin}</svg>Spin all-rounder</span></label>`;
-$("mv").innerHTML=MOVE.map(([t,b],i)=>chip("mv","mv_"+i,t,b,i===1)).join("");
+$("mv").innerHTML=MOVE.map(([t,b],i)=>chip("mv_"+i,"mv_"+i,t,b,i===1,"checkbox")).join("");
 $("pc").innerHTML=PACE.map(([t,b],i)=>chip("pc","pc_"+i,t,b,i===2)).join("");
 $("st").innerHTML=SPIN.map(([t,b],i)=>chip("st","st_"+i,t,b,i===0)).join("");
 $("vr").innerHTML=VAR.map(([t,b],i)=>chip("vr_"+i,"vr_"+i,t,b,false,"checkbox")).join("");
@@ -460,7 +509,7 @@ function drawBowl(role){
 function bowlInfo(role,ba){
   const bt=bowlType(role);if(!bt)return{b:0,txt:""};
   const arm=ba==="L"?"Left-arm":"Right-arm";
-  if(bt==="pace"){const m=MOVE[pick("mv")],p=PACE[pick("pc")];return{b:m[1]+p[1],txt:`${arm} ${p[2].toLowerCase()} (${p[3]} km/h) · ${m[0].toLowerCase()}`,tag:`${p[2]} ${m[0].toLowerCase()}`}}
+  if(bt==="pace"){const ms=MOVE.filter((_,i)=>$("mv_"+i).checked),p=PACE[pick("pc")];const mb=Math.min(4,ms.reduce((a,m)=>a+m[1],0));const mt=ms.length?ms.map(m=>m[0].toLowerCase()).join(", "):"no movement";return{b:mb+p[1],txt:`${arm} ${p[2].toLowerCase()} (${p[3]} km/h) · ${mt}`,tag:ms.length>1?`${p[2]} · ${ms.length} skills`:`${p[2]}${ms.length?" "+ms[0][0].toLowerCase():""}`}}
   const s=SPIN[pick("st")];const vs=VAR.filter((_,i)=>$("vr_"+i).checked);
   const vb=Math.min(4,vs.reduce((a,v)=>a+v[1],0));
   const st=/^Left-arm/.test(s[0])?s[0]:`${arm} ${s[0].toLowerCase()}`;
@@ -514,7 +563,7 @@ function inputs(){
   const bt=bowlType(role);
   const subL=role==="ar"?`${sub[0]} (${bt})`:sub[0];
   const cardRole=role==="ar"?`AR · ${bt==="spin"?"Spin":"Pace"} · ${bw.tag||""}`:ROLES.find(r=>r[0]===role)[2]+" · "+(bw.tag||sub[0]);
-  return{name,age,country,city,role,sub:subL,cardRole,style,btag:bw.tag||"",venue,freq,s,ovr:Math.max(1,Math.min(99,ovr)),key,jn,num};
+  return{name,age,country,city,role,bh,sub:subL,cardRole,style,btag:bw.tag||"",venue,freq,s,ovr:Math.max(1,Math.min(99,ovr)),key,jn,num};
 }
 function drawCard(){
   drawSubs();
@@ -524,6 +573,7 @@ function drawCard(){
   $("pcC").textContent=CC[I.country]||"—";
   $("pcN").textContent=I.name||"Your name";
   $("pcS").innerHTML=SK.map(([k,,a])=>`<div><b>${I.s[k]*10||"0"}</b>${a}</div>`).join("")+`<div><b>${I.age||"–"}</b>AGE</div>`;
+  {const tw=twistToday(),f=tw.fits(I);$("twist").innerHTML=`<b>Today's twist:</b> ${tw.t}. ${f?`<b>Fits you: +${tw.b} rating, +20 XP</b>`:"Doesn't fit your card today."}`}
   $("venueNote").textContent=VENUE[I.venue][2]+(I.venue===3?" Fielding above 6 earns some of it back.":"");
   $("jName").textContent=I.jn||"YOUR NAME";
   $("jName").setAttribute("font-size",I.jn.length>9?20:26);
@@ -535,7 +585,7 @@ function drawCard(){
   $("pg").style.width=pct+"%";$("pgT").textContent=pct===100?"Complete":pct+"%";
 }
 function resetCard(){const c=$("pcard");c.style.setProperty("--tc","#3a4a42");c.style.setProperty("--tk","#fff");$("pcT").textContent="Unsigned";paintJersey("#3a4a42",null)}
-const SEC={"Islamabad United":"#111111","Karachi Kings":"#e2231a","Lahore Qalandars":"#d7262e","Peshawar Zalmi":"#111111","Quetta Gladiators":"#f6c200","Rawalpindi":"#111111","Hyderabad Kingsmen":"#0b1f3a","Sialkot Stallionz":"#0b1f3a","Multan Sultans":"#f6c200",
+const SEC={"Trent Rockets":"#111111","Southern Brave":"#e6007e","Welsh Fire":"#111111","MI London":"#d4af37","London Spirit":"#c8a24a","Sunrisers Leeds":"#111111","Birmingham Phoenix":"#7a1f2b","Manchester Super Giants":"#0b1f3a","Adelaide Strikers":"#f6c200","Brisbane Heat":"#f05a28","Hobart Hurricanes":"#111111","Melbourne Renegades":"#111111","Melbourne Stars":"#111111","Perth Scorchers":"#111111","Sydney Sixers":"#111111","Sydney Thunder":"#111111","Rangpur Riders":"#111111","Chattogram Royals":"#f6c200","Sylhet Titans":"#111111","Dhaka Capitals":"#e2231a","Rajshahi Warriors":"#f6c200","Noakhali Express":"#111111","Gujarat Giants":"#0b1f3a","UP Warriorz":"#f6c200","Islamabad United":"#111111","Karachi Kings":"#e2231a","Lahore Qalandars":"#d7262e","Peshawar Zalmi":"#111111","Quetta Gladiators":"#f6c200","Rawalpindi":"#111111","Hyderabad Kingsmen":"#0b1f3a","Sialkot Stallionz":"#0b1f3a","Multan Sultans":"#f6c200",
  "Chennai Super Kings":"#1d3e8a","Mumbai Indians":"#d4af37","Royal Challengers Bengaluru":"#111111","Kolkata Knight Riders":"#d4af37","Sunrisers Hyderabad":"#111111","Rajasthan Royals":"#1d3e8a","Delhi Capitals":"#e2231a","Punjab Kings":"#d4af37","Gujarat Titans":"#c8a24a","Lucknow Super Giants":"#f26522",
  "MI Emirates":"#d4af37","Abu Dhabi Knight Riders":"#d4af37","Dubai Capitals":"#111111","Desert Vipers":"#111111","Gulf Giants":"#111111","Sharjah Warriorz":"#f6c200",
  "Pretoria Capitals":"#e2231a","Joburg Super Kings":"#1d3e8a","Durban's Super Giants":"#111111","MI Cape Town":"#d4af37","Paarl Royals":"#1d3e8a","Sunrisers Eastern Cape":"#111111"};
@@ -573,26 +623,47 @@ function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.im
 function rng(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,"").trim();
 
+/* ---------- daily twist + pre-auction events ---------- */
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function yesterday(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+const TW=[
+ {t:"Death bowlers in demand",b:6,fits:I=>/death/i.test(I.sub)},
+ {t:"Spin is king today",b:5,fits:I=>bowlType(I.role)==="spin"},
+ {t:"Owners want finishers",b:5,fits:I=>/finisher|pinch/i.test(I.sub)},
+ {t:"Keepers wanted",b:5,fits:I=>I.role==="wk"},
+ {t:"Shortage of openers",b:5,fits:I=>/opener/i.test(I.sub)},
+ {t:"Left-handers at a premium",b:4,fits:I=>I.bh==="L"},
+ {t:"Young guns day (23 and under)",b:5,fits:I=>I.age>0&&I.age<=23},
+ {t:"Experience counts (30+)",b:4,fits:I=>I.age>=30},
+ {t:"Pace like fire (140+ km/h)",b:5,fits:I=>/^(Fast(?!-)|Express)/.test(I.btag||"")},
+ {t:"All-rounders in demand",b:5,fits:I=>I.role==="ar"}];
+function twistToday(){return TW[hash("twist"+today())%TW.length]}
+const EVS=[["viral","Your six went viral overnight",6],["hat","Hat-trick in last weekend's club final",5],["coach","A national coach put in a good word",4],["crowd","Hometown crowd chanting your name",3,"local"],["injury","Injury scare in the warm-up",-6],["nets","Skipped nets all week",-3],["visa","Visa paperwork delayed",-4,"overseas"],["quiet","",0],["quiet","",0],["quiet","",0],["quiet","",0]];
+function pickEvent(R,local){const pool=EVS.filter(e=>!e[3]||(e[3]==="local")===local);return pool[Math.floor(R()*pool.length)]}
+
 function evaluate(k,I){
-  const L=LG[k],R=rng(hash(I.key+"#"+k));
+  let L=LG[k];const R=rng(hash(I.key+"#"+k+"#"+today()));
   if(L.ban&&L.ban.includes(I.country))return{k,L,ban:true};
   const local=I.country===L.home;
+  if(!local&&L.ovs)L=Object.assign({},L,L.ovs);
   let sc=I.ovr+(local?4:-3);
   const c=norm(I.city);
   const home=local&&c?L.teams.findIndex(t=>t[2]&&t[2].split("|").some(x=>c.includes(x))):-1;
   if(home>=0)sc+=3;
+  const tw=twistToday(),twFit=tw.fits(I);if(twFit)sc+=tw.b;
+  const ev=pickEvent(R,local);sc+=ev[2];
   sc=Math.max(0,Math.min(100,sc+R()*8-4));
   let tier=null,lo=0,hi=100;
   const E=L.emerging;
   if(E&&I.age&&I.age<=E.age&&sc>=38&&sc<62){tier=E;lo=38;hi=62}
   else{const i=L.tiers.findIndex(t=>sc>=t.min);if(i>=0){tier=L.tiers[i];lo=tier.min;hi=i?L.tiers[i-1].min:100}}
-  const r={k,L,sc,local,home,R};
+  const r={k,L,sc,local,home,R,ev,tw:twFit?tw:null};
   if(!tier)return Object.assign(r,{sold:false});
   const p=Math.max(0,Math.min(1,(sc-lo)/(hi-lo)));
   r.tier=tier;r.p=p;r.sold=true;
   if(L.model==="draft"){
     let v=tier.lo+(tier.hi-tier.lo)*p;
-    if(tier===L.tiers[0]&&sc>95)v=220;
+    if(k==="psl-2025"&&tier===L.tiers[0]&&sc>95)v=220;
     r.price=Math.round(v*2)/2;
     const order=[...L.teams.keys()].sort(()=>R()-.5);
     r.team=home>=0&&R()<.7?home:order[0];
@@ -622,12 +693,12 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(SKEY)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
 const LEVELS=["Gully rookie","Tape-ball terror","Club regular","Domestic grinder","Franchise prospect","League star","Franchise icon","Legend"];
 const lvl=xp=>Math.min(LEVELS.length,1+Math.floor(xp/150));
-function drawLevel(){const n=lvl(S.xp);$("lvN").textContent=n;$("lvT").textContent=LEVELS[n-1];$("lvB").style.width=(n>=LEVELS.length?100:(S.xp%150)/1.5)+"%"}
+function drawLevel(){$("stk").textContent=S.streak>1&&S.lastDay&&(S.lastDay===today()||S.lastDay===yesterday())?S.streak+"-day streak":"";const n=lvl(S.xp);$("lvN").textContent=n;$("lvT").textContent=LEVELS[n-1];$("lvB").style.width=(n>=LEVELS.length?100:(S.xp%150)/1.5)+"%"}
 const BADGES=[
  ["first","First paddle","Get sold once","1"],["thick","Thick skin","Go unsold","0"],["war","Bidding war","4+ franchises bid","4+"],
  ["top","Top shelf","Reach a league's top tier","★"],["record","Record breaker","Beat a league record","R"],["home","Hometown hero","Bought by your city's team","H"],
- ["six","Six figures","A single sale over $100k","$"],["globe","Globetrotter","Sold in 3 leagues","3"],["all","Full set","Play all 5 leagues","5"],
- ["then","Then and now","Play PSL 2025 and 2026","↔"],["indoor","Indoor legend","Get sold playing indoor only","IN"],["nets","Nets regular","Play 3+ times a week","N"],["ten","Auction regular","10 auctions","10"]];
+ ["six","Six figures","A single sale over $100k","$"],["globe","Globetrotter","Sold in 3 leagues","3"],["all","Well travelled","Play 5 different leagues","5"],
+ ["then","Then and now","Play PSL 2025 and 2026","↔"],["streak","On a roll","Play 3 days in a row","3d"],["twist","Right place","Cash in on the daily twist","T"],["viral","Gone viral","Get the viral-six boost","V"],["indoor","Indoor legend","Get sold playing indoor only","IN"],["nets","Nets regular","Play 3+ times a week","N"],["ten","Auction regular","10 auctions","10"]];
 function drawCareer(){
   $("stats").innerHTML=[[S.runs,"Auctions"],[S.sold,"Times sold"],["$"+Math.round(S.earned).toLocaleString(),"Career earnings"],[S.best?"$"+Math.round(S.best.usd).toLocaleString():"—",S.best?"Best: "+esc(LG[S.best.k]?.short||""):"Best sale"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
   $("badges").innerHTML=BADGES.map(([id,t,d,ic])=>`<div class="bd${S.badges.includes(id)?" on":""}"><div class="ic">${ic}</div><b>${t}</b><span>${d}</span></div>`).join("");
@@ -636,6 +707,8 @@ function drawCareer(){
 function award(r,I){
   const got=[];const add=id=>{if(!S.badges.includes(id)){S.badges.push(id);got.push(id)}};
   S.runs++;if(!S.leagues.includes(r.k))S.leagues.push(r.k);
+  const td=today();if(S.lastDay!==td){S.streak=S.lastDay===yesterday()?(S.streak||0)+1:1;S.lastDay=td}
+  if(S.streak>=3)add("streak");
   let xp=0;
   if(r.sold){
     S.sold++;S.earned+=r.usd;xp=40+Math.round(r.sc/2);
@@ -650,7 +723,10 @@ function award(r,I){
     if(r.usd>=100000)add("six");
     if(S.soldIn.length>=3)add("globe");
     if(I.venue===3)add("indoor");
-  }else{xp=15;if(!r.ban)add("thick")}
+    if(!S.worst||r.usd<S.worst.usd)S.worst={usd:r.usd,k:r.k,team:r.L.teams[r.team][0],name:I.name};
+  }else{xp=15;if(!r.ban){add("thick");S.unsoldN=(S.unsoldN||0)+1}}
+  if(r.tw){xp+=20;add("twist")}
+  if(r.ev&&r.ev[0]==="viral")add("viral");
   if(S.leagues.length>=5)add("all");
   if(S.leagues.includes("psl-2025")&&S.leagues.includes("psl-2026"))add("then");
   if(I.freq>=4)add("nets");
@@ -664,13 +740,24 @@ const VERD={0:["Owners are fighting in the car park over you.","Face of the fran
 const UNSOLD=["Not a single paddle went up. The tape-ball circuit still loves you.","Unsold — but so were some international stars this season.","No bids. Time to post that highlights reel."];
 let busy=false,last=null,lastI=null;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let SND=S.sound!==false,AC=null;
+function drawSnd(){$("snd").setAttribute("aria-pressed",SND);$("sndT").textContent=SND?"Sound on":"Sound off";$("sndW").style.display=SND?"":"none"}
+$("snd").addEventListener("click",()=>{SND=!SND;S.sound=SND;save();drawSnd();if(!SND)try{speechSynthesis.cancel()}catch(e){}else{ac();say("Sound on")}});
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
+function blip(f){if(!SND)return;const c=ac();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.04,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.06)}
+function gavel(){if(!SND)return;const c=ac();if(!c)return;const t=c.currentTime;
+  const o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(50,t+.2);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.4);
+  const n=c.createBuffer(1,Math.floor(c.sampleRate*.07),c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+  const b=c.createBufferSource(),h=c.createGain();b.buffer=n;h.gain.value=.6;b.connect(h).connect(c.destination);b.start(t)}
+function say(t,cut=true){if(!SND||!("speechSynthesis" in window))return;try{if(cut)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.12;u.pitch=.95;speechSynthesis.speak(u)}catch(e){}}
+function spoken(L,v){let x=L.fmt(v).replace(/^(PKR|Tk|₹)\s*/,"").replace(/^(US\$|A\$|£|R)/,"");x=x.replace(/(\d)k$/,"$1 thousand").replace(/(\d)m$/,"$1 million");return x+(L.cur?" "+L.cur:"")}
 
 $("f").addEventListener("submit",async e=>{
   e.preventDefault();if(busy)return;
   const I=inputs();
   const miss=[["nm",I.name],["age",I.age],["ctry",I.country]].find(([,v])=>!v);
   if(miss){$(miss[0]).focus();$("hint").textContent="Add your name, age and country first — the auctioneer needs them.";return}
-  $("hint").textContent="Same answers in the same league always fetch the same price — no re-rolling.";
+  $("hint").textContent="Same answers fetch the same price all day. Tomorrow brings a new twist.";
   busy=true;$("go").disabled=true;lastI=I;
   const r=evaluate(cur,I);last=r;
   await runAuction(r,I);
@@ -681,12 +768,13 @@ async function runAuction(r,I){
   const st=$("stage"),L=r.L,fast=matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(innerWidth<900)st.scrollIntoView({behavior:fast?"auto":"smooth"});
   if(r.ban){
-    st.innerHTML=`<div class="top"><span>${L.short}</span><span class="tag">Not eligible</span></div><h2 class="who">${esc(I.name)}</h2><p class="verdict">Pakistani players haven't featured in the IPL since 2008, so the auctioneer skips your name. Try PSL, ILT20 or SA20.</p>`;
+    st.innerHTML=`<div class="top"><span>${L.short}</span><span class="tag">Not eligible</span></div><h2 class="who">${esc(I.name)}</h2><p class="verdict">Pakistani players aren't picked in ${L.short} auctions, so the auctioneer skips your name. Try PSL, ILT20, SA20 or The Hundred.</p>`;
     const a=award(r,I);finishExtras(r,I,a);return;
   }
   const startV=L.model==="draft"?null:(r.tier?r.tier.base:L.tiers.at(-1).base);
   st.innerHTML=`<div class="top"><span>${L.short} · Lot ${100+Math.floor(r.R()*800)} · ${esc(I.sub)} · ${esc(I.style)}</span><span class="tag" id="tg">${r.tier?esc(r.tier.n):"Uncategorised"}</span></div>
    <h2 class="who">${esc(I.name)}</h2>
+   ${r.ev&&r.ev[2]?`<div class="news ${r.ev[2]>0?"up":"down"}">Breaking: ${esc(r.ev[1])} (${r.ev[2]>0?"+":""}${r.ev[2]} rating)</div>`:""}${r.tw?`<div class="news up">Daily twist: ${esc(r.tw.t)} (+${r.tw.b})</div>`:""}
    <p class="sub" id="prL">${L.model==="draft"?"Draft day":"Base price"}</p>
    <p class="price" id="pr">${L.model==="draft"?(r.tier?esc(r.tier.n)+" pool":"Supplementary pool"):esc(L.fmt(startV))}</p>
    <div class="bidder" id="bd">${L.model==="draft"?"Commissioner: \"On the clock…\"":"Auctioneer: \"Do I have an opening bid?\""}</div>
@@ -694,23 +782,28 @@ async function runAuction(r,I){
    <ul class="log" id="log"></ul><div id="end"></div>`;
   const pd=[...$("pd").children],pr=$("pr"),bd=$("bd"),log=$("log");
   const T=i=>L.teams[i];
+  ac();
+  if(r.ev&&r.ev[2]){say("Breaking news. "+r.ev[1]+".");if(!fast)await wait(SND?2200:900)}
   if(!r.sold){await wait(fast?0:1600);return finish(r,I)}
   if(L.model==="draft"){
     $("tg").textContent=`Round ${r.round}`;
-    for(const t of r.passes){if(!fast)await wait(650);bd.innerHTML=`<span class="dot" style="background:${T(t)[1]}"></span>${esc(T(t)[0])} pick someone else`;log.insertAdjacentHTML("beforeend",`<li><span>${esc(T(t)[0])}</span><span>pass</span></li>`)}
+    say(`${L.short} draft. Round ${r.round}.`);
+    for(const t of r.passes){if(!fast)await wait(SND?900:650);say(T(t)[0]+" pass.");bd.innerHTML=`<span class="dot" style="background:${T(t)[1]}"></span>${esc(T(t)[0])} pick someone else`;log.insertAdjacentHTML("beforeend",`<li><span>${esc(T(t)[0])}</span><span>pass</span></li>`)}
     if(!fast)await wait(900);
     return finish(r,I);
   }
-  if(!fast)await wait(800);
+  say(`Lot for ${I.name}. Opening at ${spoken(L,r.shown[0])}.`);
+  if(!fast)await wait(SND?2400:800);
   for(let i=0;i<r.shown.length;i++){
     const t=r.pool[i%r.pool.length],[tn,tc]=T(t);
     pr.textContent=L.fmt(r.shown[i]);pr.classList.remove("bump");void pr.offsetWidth;pr.classList.add("bump");
     pd.forEach((p,j)=>p.classList.toggle("on",j===t));
     bd.innerHTML=`<span class="dot" style="background:${tc}"></span>${esc(tn)} ${i?"raise":"open the bidding"}`;
     log.insertAdjacentHTML("beforeend",`<li><span>${esc(tn)}</span><span>${esc(L.fmt(r.shown[i]))}</span></li>`);
-    if(!fast)await wait(Math.max(130,520-i*26));
+    blip(520+i*18);if(i)say(spoken(L,r.shown[i]));
+    if(!fast)await wait(SND?Math.max(700,1100-i*30):Math.max(130,520-i*26));
   }
-  if(!fast){for(const w of["Going once…","Going twice…"]){bd.textContent=w;await wait(700)}}
+  if(!fast){for(const w of["Going once…","Going twice…"]){bd.textContent=w;say(w.replace("…",""));await wait(SND?1100:700)}}
   finish(r,I);
 }
 
@@ -718,7 +811,7 @@ function finish(r,I){
   const L=r.L,end=$("end"),pick=a=>a[Math.floor(r.R()*a.length)];
   const a=award(r,I);
   if(!r.sold){
-    $("bd").textContent="Silence in the room.";$("prL").textContent="Base price · no bids";
+    $("bd").textContent="Silence in the room.";gavel();say("No bids. Unsold.");$("prL").textContent="Base price · no bids";
     end.innerHTML=`<p class="stamp">UNSOLD</p><div class="facts"><div><b>${Math.round(r.sc)}</b><span>Scout rating</span></div><div><b>38</b><span>Needed to make the list</span></div></div><p class="verdict">${I.venue===3?"The scouts couldn't find any footage of you outdoors. Try a weekend in the nets on real grass.":pick(UNSOLD)}</p>${xpHtml(a)}${acts(r)}`;
   }else{
     const [tn,tc]=L.teams[r.team];
@@ -739,26 +832,85 @@ function finish(r,I){
     const c=$("pcard");c.style.setProperty("--tc",r.tier.c);c.style.setProperty("--tk",r.tier.k);$("pcT").textContent=r.tier.n+" · "+L.short;
     c.classList.remove("flip");void c.offsetWidth;c.classList.add("flip");
     const kit=kitFor(L,r.team);paintJersey(kit.c,kit.team,kit.s,kit.p);
-    confetti(tc);
-    postBest(I);
+    confetti(tc);gavel();
+    say(L.model==="draft"?`With pick ${r.pick}, ${tn} select ${I.name}. Salary ${spoken(L,r.price)}.`:`Sold! To ${tn}, for ${spoken(L,r.price)}.`);
   }
+  postResult(r,I);
   finishExtras(r,I,a);
 }
 function finishExtras(r,I,a){
   if(r.ban)$("stage").insertAdjacentHTML("beforeend",xpHtml(a));
   $("cp")?.addEventListener("click",copy);
+  $("dlc")?.addEventListener("click",()=>saveCard(r,I));
   drawCareer();drawWorld(I);drawYou(I);if(!DB)localBoard();else renderBoard();
 }
 function xpHtml(a){return `<div class="xp"><span>+${a.xp} XP</span>${a.up?`<span>Level up: ${LEVELS[lvl(S.xp)-1]}</span>`:""}${a.got.map(id=>`<span>Badge: ${BADGES.find(b=>b[0]===id)[1]}</span>`).join("")}</div>`}
 function shareText(r){
   const L=r.L;
-  if(r.ban)return `🏏 The IPL wouldn't even let me in the room. How much would you go for?`;
+  if(r.ban)return `🏏 The ${L.short} wouldn't even let me in the room. How much would you go for?`;
   const who=lastI?.role==="ar"?`${lastI.btag} ${lastI.sub.replace(/ \((pace|spin)\)/,"").toLowerCase()}`:lastI?.btag?lastI.btag+" "+lastI.sub.toLowerCase():lastI?.sub||"";
   return r.sold?`🏏 ${who} for sale: I went for ${L.fmt(r.price)} (${r.tier.n}) to ${L.teams[r.team][0]} in the ${L.short} ${L.model==="draft"?"draft":"auction"}. Scout rating ${Math.round(r.sc)}. Beat that?`
                :`🏏 I went UNSOLD in the ${L.short} auction 😭 How much would you go for?`;
 }
-function acts(r){return `<div class="acts"><button type="button" id="cp">Copy my result</button><a class="wa" href="https://wa.me/?text=${encodeURIComponent(shareText(r))}" target="_blank" rel="noopener">Share on WhatsApp</a></div>`}
+function acts(r){return `<div class="acts"><button type="button" id="dlc"${window.claude?" hidden":""}>Save my card</button><button type="button" id="cp">Copy my result</button><a class="wa" href="https://wa.me/?text=${encodeURIComponent(shareText(r))}" target="_blank" rel="noopener">Share on WhatsApp</a></div>`}
 async function copy(){const b=$("cp");try{await navigator.clipboard.writeText(shareText(last));b.textContent="Copied"}catch(e){b.textContent="Copy blocked"}}
+
+/* ---------- share card image ---------- */
+function shade(h,f){const n=parseInt(h.slice(1),16);const c=[n>>16,n>>8&255,n&255].map(v=>Math.round(v*(1-f)));return`rgb(${c})`}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function fit(x,t,X,Y,w,size,weight){let s2=size;do{x.font=`${weight} ${s2}px "Barlow Condensed", Arial, sans-serif`;s2-=4}while(x.measureText(t).width>w&&s2>20);x.fillText(t,X,Y)}
+async function cardImage(r,I){
+  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  try{await Promise.all([document.fonts.load('800 60px "Barlow Condensed"'),document.fonts.load('600 30px Barlow')])}catch(e){}
+  const L=r.L,sold=!!r.sold,F=(w,z,f="Barlow Condensed")=>`${w} ${z}px "${f}", Arial, sans-serif`;
+  x.fillStyle="#0d5532";x.fillRect(0,0,W,H);
+  for(let i=0;i<W;i+=150){x.fillStyle="rgba(255,255,255,.045)";x.fillRect(i,0,75,H)}
+  x.fillStyle="#fff";x.font=F(800,42);x.fillText("GULLY TO GLORY",60,92);
+  x.textAlign="right";x.font=F(700,36);x.fillStyle="rgba(255,255,255,.85)";x.fillText(`${L.short} ${L.model==="draft"?"draft":"auction"}`.toUpperCase(),W-60,92);x.textAlign="left";
+  const st=sold?(L.model==="draft"?"DRAFTED":"SOLD"):"UNSOLD",sc=sold?"#3ddc84":"#ff4d55";
+  x.save();x.translate(64,140);x.rotate(-.05);x.font=F(800,92);const sw=x.measureText(st).width;x.strokeStyle=sc;x.lineWidth=9;rr(x,0,0,sw+56,118,14);x.stroke();x.fillStyle=sc;x.fillText(st,28,96);x.restore();
+  x.fillStyle="#ffb81c";fit(x,sold?L.fmt(r.price):"No bids",60,410,W-120,150,800);
+  x.fillStyle="#fff";x.font=F(600,40,"Barlow");x.fillText(sold?`${r.tier.n} · ${L.teams[r.team][0]}`:`Scout rating ${Math.round(r.sc)} · the scouts will be back`,60,472);
+  const cx=60,cy=540,cw=450,ch=610,tc=sold?r.tier.c:"#3a4a42",tk=sold?r.tier.k:"#ffffff";
+  const g=x.createLinearGradient(cx,cy,cx+cw,cy+ch);g.addColorStop(0,tc);g.addColorStop(1,shade(tc,.45));
+  x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=40;x.shadowOffsetY=16;rr(x,cx,cy,cw,ch,36);x.fillStyle=g;x.fill();x.restore();
+  x.fillStyle=tk;x.font=F(800,120);x.fillText(String(Math.round(I.ovr)),cx+34,cy+130);
+  fit(x,I.cardRole||"",cx+36,cy+172,cw-72,30,700);
+  x.font=F(800,30);const cc=CC[I.country]||"INT",cw2=x.measureText(cc).width+20;x.strokeStyle=tk;x.lineWidth=3;rr(x,cx+cw-cw2-30,cy+36,cw2,42,8);x.stroke();x.fillText(cc,cx+cw-cw2-20,cy+68);
+  const bx=cx+cw-100,by=cy+250,bg=x.createRadialGradient(bx-20,by-22,8,bx,by,72);bg.addColorStop(0,"#ff6b6b");bg.addColorStop(.6,"#b3121a");bg.addColorStop(1,"#6e0a10");x.fillStyle=bg;x.beginPath();x.arc(bx,by,68,0,7);x.fill();
+  x.setLineDash([6,6]);x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=2.5;[-1,1].forEach(sn=>{x.beginPath();x.ellipse(bx+sn*22,by,22,62,0,sn<0?Math.PI*.5:-Math.PI*.5,sn<0?Math.PI*1.5:Math.PI*.5);x.stroke()});x.setLineDash([]);
+  x.fillStyle=tk;fit(x,(I.name||"Player").toUpperCase(),cx+34,cy+390,cw-68,64,800);
+  x.fillStyle=tk;x.globalAlpha=.4;x.fillRect(cx+34,cy+410,cw-68,3);x.globalAlpha=1;
+  const stats=SK.map(([k,,a])=>[I.s[k]*10,a]).concat([[I.age||"–","AGE"]]);
+  stats.forEach(([v,a],i)=>{const X=cx+40+(i%2)*200,Y=cy+470+Math.floor(i/2)*48;x.font=F(800,36);x.fillText(String(v),X,Y);const w=x.measureText(String(v)).width;x.font=F(600,30);x.fillText(a,X+w+10,Y)});
+  const jx=560,jy=560,jw=470,s2=jw/240;
+  try{
+    const svg=document.querySelector(".jersey svg").cloneNode(true);svg.querySelectorAll("text").forEach(t=>t.remove());
+    svg.setAttribute("xmlns","http://www.w3.org/2000/svg");svg.setAttribute("width",240);svg.setAttribute("height",260);
+    const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    await img.decode();x.save();x.shadowColor="rgba(0,0,0,.3)";x.shadowBlur=30;x.shadowOffsetY=14;x.drawImage(img,jx,jy,jw,260*s2);x.restore();
+  }catch(e){}
+  const jn=$("jName"),jm=$("jNum");x.textAlign="center";x.lineJoin="round";
+  [[jn,74,+jn.getAttribute("font-size")],[jm,+jm.getAttribute("y"),+jm.getAttribute("font-size")]].forEach(([el,y,z])=>{
+    x.font=F(800,z*s2);const sw2=+el.getAttribute("stroke-width")||0;
+    if(sw2){x.strokeStyle=el.getAttribute("stroke");x.lineWidth=sw2*s2*2;x.strokeText(el.textContent,jx+120*s2,jy+y*s2)}
+    x.fillStyle=el.getAttribute("fill");x.fillText(el.textContent,jx+120*s2,jy+y*s2)});
+  x.textAlign="left";
+  x.fillStyle="#0a0f0c";x.fillRect(0,H-150,W,150);
+  x.fillStyle="#fff";x.font=F(700,40);x.fillText(sold?`$${Math.round(r.usd).toLocaleString()} · scout rating ${Math.round(r.sc)}`:`Unsold in the ${L.short}`,60,H-84);
+  x.fillStyle="#ffb81c";x.font=F(600,30,"Barlow");x.fillText("What would they pay for you?  "+(location.hostname.endsWith("github.io")?location.host+location.pathname.replace(/\/$/,""):"Gully to Glory"),60,H-40);
+  return new Promise(res=>cv.toBlob(res,"image/png"));
+}
+async function saveCard(r,I){
+  const b=$("dlc");if(b){b.disabled=true;b.textContent="Making image…"}
+  try{
+    const blob=await cardImage(r,I);const name=`gully-to-glory-${(I.name||"player").toLowerCase().replace(/[^a-z0-9]+/g,"-")}.png`;
+    const file=new File([blob],name,{type:"image/png"});
+    if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:shareText(r)});if(b)b.textContent="Shared";return}catch(e){}}
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    if(b)b.textContent="Saved";
+  }catch(e){if(b)b.textContent="Couldn't save"}finally{if(b)b.disabled=false}
+}
 
 /* ---------- world + comparison ---------- */
 function drawWorld(I){
@@ -846,15 +998,64 @@ const REAL=[
  R_("ilt20","Liam Dawson","ILT20","Gulf Giants","US$170k",170000,"All-rounder · left-arm orthodox spin"),
  R_("ilt20","Muhammad Rohid","ILT20","Sold","US$140k",140000,"UAE player · base was $10k"),
  R_("ilt20","Brandon McMullen","ILT20","Abu Dhabi Knight Riders","US$110k",110000,"All-rounder"),
- R_("ilt20","R Ashwin","ILT20","Unsold","Base US$120k",0,"Off-spin")];
-const GRP=k=>k.startsWith("psl")?"psl":k.startsWith("ipl")?"ipl":k;
-const GNAME={psl:"PSL",ipl:"IPL",sa20:"SA20",ilt20:"ILT20"};
+ R_("ilt20","R Ashwin","ILT20","Unsold","Base US$120k",0,"Off-spin"),
+ R_("hundred","James Coles","The Hundred","London Spirit","£390k",390*1340,"All-rounder · left-arm spin"),
+ R_("hundred","Jordan Cox","The Hundred","Welsh Fire","£300k",300*1340,"Keeper-batter"),
+ R_("hundred","Tom Curran","The Hundred","MI London","£260k",260*1340,"All-rounder · right-arm fast-medium"),
+ R_("hundred","Adil Rashid","The Hundred","Southern Brave","£250k",250*1340,"Leg-spin"),
+ R_("hundred","Joe Root","The Hundred","Welsh Fire","£240k",240*1340,"Batter · part-time off-spin"),
+ R_("hundred","Dan Lawrence","The Hundred","Sunrisers Leeds","£210k",210*1340,"Batter"),
+ R_("hundred","Scott Currie","The Hundred","Birmingham Phoenix","£210k",210*1340,"Right-arm fast-medium"),
+ R_("hundred","Aiden Markram","The Hundred","Manchester Super Giants","£200k",200*1340,"Batter · part-time off-spin"),
+ R_("hundred","Josh Tongue","The Hundred","Manchester Super Giants","£200k",200*1340,"Right-arm fast"),
+ R_("hundred","Abrar Ahmed","The Hundred","Sunrisers Leeds","£190k",190*1340,"Mystery leg-spin"),
+ R_("hundred","James Vince","The Hundred","MI London","£190k",190*1340,"Batter"),
+ R_("hundred","Zak Crawley","The Hundred","Sunrisers Leeds","£180k",180*1340,"Opener"),
+ R_("hundred","Jonny Bairstow","The Hundred","London Spirit","£160k",160*1340,"Keeper-batter"),
+ R_("hundredw","Beth Mooney","Women's Hundred","Trent Rockets","£210k",210*1340,"Keeper-batter"),
+ R_("hundredw","Sophie Devine","Women's Hundred","Welsh Fire","£210k",210*1340,"All-rounder"),
+ R_("hundredw","Dani Gibson","Women's Hundred","Sunrisers Leeds","£190k",190*1340,"All-rounder"),
+ R_("hundredw","Nadine de Klerk","Women's Hundred","London Spirit","£170k",170*1340,"All-rounder · right-arm fast-medium"),
+ R_("hundredw","Nat Sciver-Brunt","Women's Hundred","Trent Rockets","£140k",140*1340,"All-rounder"),
+ R_("hundredw","Tilly Corteen-Coleman","Women's Hundred","Southern Brave","£105k",105*1340,"Left-arm spin"),
+ R_("hundredw","Ashleigh Gardner","Women's Hundred","Trent Rockets","£100k",100*1340,"All-rounder · off-spin"),
+ R_("hundredw","Sophia Dunkley","Women's Hundred","Trent Rockets","£78k",78*1340,"Batter"),
+ R_("hundredw","Grace Harris","Women's Hundred","London Spirit","£70k",70*1340,"All-rounder"),
+ R_("hundredw","Cassidy McCarthy","Women's Hundred","Sunrisers Leeds","£65k",65*1340,"Seamer"),
+ R_("wpl","Deepti Sharma","WPL 2026","UP Warriorz","₹3.20 cr (RTM)",IN(3.2),"All-rounder · off-spin"),
+ R_("wpl","Amelia Kerr","WPL 2026","Mumbai Indians","₹3 cr",IN(3),"All-rounder · leg-spin"),
+ R_("wpl","Shikha Pandey","WPL 2026","UP Warriorz","₹2.40 cr",IN(2.4),"Right-arm medium-fast"),
+ R_("wpl","Sophie Devine","WPL 2026","Gujarat Giants","₹2 cr",IN(2),"All-rounder"),
+ R_("wpl","Meg Lanning","WPL 2026","UP Warriorz","₹1.90 cr",IN(1.9),"Batter"),
+ R_("wpl","Shree Charani","WPL 2026","Delhi Capitals","₹1.30 cr",IN(1.3),"Left-arm spin"),
+ R_("wpl","Phoebe Litchfield","WPL 2026","UP Warriorz","₹1.20 cr",IN(1.2),"Batter"),
+ R_("wpl","Laura Wolvaardt","WPL 2026","Delhi Capitals","₹1.10 cr",IN(1.1),"Batter"),
+ R_("wpl","Asha Sobhana","WPL 2026","UP Warriorz","₹1.10 cr",IN(1.1),"Leg-spin"),
+ R_("wpl","Deandra Dottin","WPL 2026","UP Warriorz","₹80 lakh",IN(.8),"All-rounder"),
+ R_("wpl","Radha Yadav","WPL 2026","Royal Challengers Bengaluru","₹65 lakh",IN(.65),"Left-arm spin"),
+ R_("wpl","Alyssa Healy","WPL 2026","Unsold","Base ₹50 lakh",0,"Keeper-batter"),
+ R_("wpl","Alana King","WPL 2026","Unsold","Base ₹40 lakh",0,"Leg-spin"),
+ R_("bbl","Shaheen Shah Afridi","BBL|15","Brisbane Heat","Platinum · pick 1 (up to A$420k)",420000*.65,"Left-arm fast"),
+ R_("bbl","Mohammad Rizwan","BBL|15","Melbourne Renegades","Platinum (up to A$420k)",420000*.65,"Keeper-batter"),
+ R_("bbl","Luke Wood","BBL|15","Adelaide Strikers","Platinum (up to A$420k)",420000*.65,"Left-arm fast"),
+ R_("bbl","Colin Munro","BBL|15","Brisbane Heat","Pre-signed · Platinum",420000*.65,"Left-hand opener"),
+ R_("bpl","Mohammad Naim","BPL 2026","Chattogram Royals","Tk 1.1 crore",1.1e7/125,"Left-hand opener"),
+ R_("bpl","Towhid Hridoy","BPL 2026","Rangpur Riders","Tk 92 lakh",9.2e6/125,"Batter"),
+ R_("bpl","Litton Das","BPL 2026","Rangpur Riders","Tk 75 lakh",7.5e6/125,"Keeper-batter"),
+ R_("bpl","Dasun Shanaka","BPL 2026","Dhaka Capitals","US$55k",55000,"All-rounder"),
+ R_("bpl","Mahmudullah","BPL 2026","Rangpur Riders","Tk 35 lakh",3.5e6/125,"All-rounder"),
+ R_("bpl","Ihsanullah","BPL 2026","Sold","US$28k",28000,"Right-arm fast"),
+ R_("bpl","Piyush Chawla","BPL 2026","Unsold","",0,"Leg-spin"),
+ R_("bpl","Salman Ali Agha","BPL 2026","Unsold","",0,"Batter · off-spin")];
+const GRP=k=>k.startsWith("psl")?"psl":k==="ipl-2026"?"ipl":k==="wpl-2026"?"wpl":k==="hundred-w"?"hundredw":k;
+const GNAME={psl:"PSL",ipl:"IPL",sa20:"SA20",ilt20:"ILT20",hundred:"Hundred",hundredw:"Women's Hundred",wpl:"WPL",bbl:"BBL",bpl:"BPL"};
 let FR={rows:[],shared:false},TAB="friends";
 function drawBoard(rows,shared){FR={rows,shared};renderBoard()}
-["friends","real"].forEach(t=>$("tb_"+t).addEventListener("click",()=>{TAB=t;["friends","real"].forEach(x=>$("tb_"+x).setAttribute("aria-selected",x===t));renderBoard()}));
+["friends","real","shame"].forEach(t=>$("tb_"+t).addEventListener("click",()=>{TAB=t;["friends","real","shame"].forEach(x=>$("tb_"+x).setAttribute("aria-selected",x===t));renderBoard()}));
 const usdS=v=>"$"+Math.round(v).toLocaleString();
 function renderBoard(){
   if(TAB==="real")return renderReal();
+  if(TAB==="shame")return renderShame();
   $("lbLede").textContent="Everyone's best sale, in dollars.";$("banter").textContent="";
   return renderFriends(FR.rows,FR.shared);
 }
@@ -878,32 +1079,58 @@ function renderReal(){
   $("banter").textContent=b;
   $("lbNote").textContent=g==="psl"?"Real 2025 draft and 2026 auction prices; retained players are marked. Dollar amounts use rough exchange rates.":"Real auction prices, converted to dollars at rough exchange rates.";
 }
+function renderShame(){
+  $("lbLede").textContent="Most times unsold and the cheapest sales. All in good fun.";$("banter").textContent="";
+  const row=(i,name,mid,val,me)=>`<tr class="${me?"me":""}"><td class="rk">${i}</td><td><b>${esc(name)}</b></td><td>${esc(mid)}</td><td class="r">${esc(val)}</td></tr>`;
+  const head=t=>`<tr><td colspan="4" style="font-family:'Barlow Condensed';font-weight:800;font-size:20px;padding-top:16px">${t}</td></tr>`;
+  if(SH){
+    const u=SH.unsold.map((r,i)=>row(i+1,r.name,`${r.plays} auctions played`,`${r.unsold}× unsold`,r.pub===UID)).join("")||`<tr><td colspan="4">Nobody's gone unsold yet.</td></tr>`;
+    const c=SH.cheap.map((r,i)=>row(i+1,r.name,`${LG[r.worst_league]?.short||""} · ${r.worst_team||""}`,usdS(r.worst_usd),r.pub===UID)).join("")||`<tr><td colspan="4">No sales yet.</td></tr>`;
+    $("lb").innerHTML=head("Most times unsold")+u+head("Cheapest sales")+c;
+    $("lbNote").textContent="Shared with everyone who opens this page.";
+  }else{
+    $("lb").innerHTML=head("Your record")+row("–","Times unsold","Across every league",`${S.unsoldN||0}×`,true)+row("–","Cheapest sale",S.worst?`${LG[S.worst.k]?.short||""} · ${S.worst.team}`:"No sales yet",S.worst?usdS(S.worst.usd):"—",true);
+    $("lbNote").textContent="The shared hall of shame isn't available here, so this shows your own record on this device.";
+  }
+}
 function renderFriends(rows,shared){
-  rows=rows.filter(r=>r&&typeof r.usd==="number").sort((a,b)=>b.usd-a.usd).slice(0,15);
+  rows=rows.filter(r=>r&&typeof r.usd==="number"&&r.usd>0).sort((a,b)=>b.usd-a.usd).slice(0,50);
   $("lb").innerHTML=rows.length?rows.map((r,i)=>`<tr class="${r.uid&&r.uid===UID?"me":""}"><td class="rk">${i+1}</td><td><span style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px 7px 4px 4px;background:${/^#[0-9a-f]{6}$/i.test(r.col||"")?r.col:"#3a4a42"};color:#fff;font-family:'Barlow Condensed';font-weight:800;margin-right:8px;vertical-align:middle;text-shadow:0 1px 2px #000">${/^\d{1,3}$/.test(String(r.num??""))?r.num:""}</span><b>${esc(r.name)}</b></td><td>${esc(LG[r.k]?.short||"")} · ${esc(r.tier)} · ${esc(r.team)}</td><td class="r">$${Math.round(r.usd).toLocaleString()}</td></tr>`).join(""):`<tr><td colspan="4">No sales yet. Be the first name on the board.</td></tr>`;
   $("lbNote").textContent=shared?"Shared with everyone who opens this page.":NOTE;
 }
 /* ---------- shared leaderboard (Supabase) ---------- */
-// Paste your Supabase details here (Project Settings → API).
-const SUPABASE_URL="https://hncinpfudtlkdunnpcdy.supabase.co";        // e.g. https://abcdxyz.supabase.co
-const SUPABASE_ANON_KEY="sb_publishable_WTlN0ggo-9dj4mDYhN215g_7DUyNfAH";   // the "anon public" key — safe to put in a web page
-let NOTE="Leaderboard isn't connected yet, so this shows your own best sale on this device.";
+const SUPABASE_URL="https://hncinpfudtlkdunnpcdy.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_WTlN0ggo-9dj4mDYhN215g_7DUyNfAH";   // publishable key: safe in a web page
+let NOTE="Leaderboard isn't connected yet, so this shows your own best sale on this device.",SH=null;
 function playerId(){try{let v=localStorage.getItem("auctionNight.pid");if(!v){v=crypto.randomUUID();localStorage.setItem("auctionNight.pid",v)}return v}catch(e){return null}}
 async function sha(t){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 function localBoard(){drawBoard(S.best?[S.best]:[],false)}
 async function loadBoard(){
   if(!DB)return localBoard();
-  const{data,error}=await DB.from("leaderboard_public").select("pub,name,league,tier,team,col,num,usd").order("usd",{ascending:false}).limit(15);
+  const{data,error}=await DB.from("leaderboard_public").select("pub,name,league,tier,team,col,num,usd").order("usd",{ascending:false}).limit(50);
   if(error){NOTE="Couldn't load the leaderboard right now — showing your own best sale.";return localBoard()}
   drawBoard(data.map(r=>({uid:r.pub,name:r.name,k:r.league,tier:r.tier,team:r.team,col:r.col,num:r.num,usd:r.usd})),true);
 }
-async function postBest(I){
-  if(!DB||!S.best)return;
+async function loadShame(){
+  if(!DB)return;
+  try{
+    const[a,b]=await Promise.all([
+      DB.from("shame_public").select("pub,name,unsold,plays").gt("unsold",0).order("unsold",{ascending:false}).limit(10),
+      DB.from("shame_public").select("pub,name,worst_usd,worst_league,worst_team").not("worst_usd","is",null).order("worst_usd",{ascending:true}).limit(10)]);
+    if(a.error||b.error)return;
+    SH={unsold:a.data,cheap:b.data};if(TAB==="shame")renderBoard();
+  }catch(e){}
+}
+function postBest(){}
+async function postResult(r,I){
+  if(!DB||r.ban)return;
   const pid=playerId();if(!pid)return;
-  const x=S.best;
-  const{error}=await DB.rpc("submit_score",{p_id:pid,p_name:String(x.name||I.name||"Player").slice(0,24),p_league:x.k,p_tier:String(x.tier).slice(0,20),p_team:String(x.team).slice(0,40),p_col:x.col||"",p_num:x.num==null?"":String(x.num),p_usd:Math.round(x.usd)});
-  if(error)NOTE="Couldn't post your score — try again in a minute.";
-  loadBoard();
+  const sold=!!r.sold;
+  const{error}=await DB.rpc("submit_result",{p_id:pid,p_name:String(I.name||"Player").slice(0,24),p_league:r.k,
+    p_tier:sold?String(r.tier.n).slice(0,20):"Unsold",p_team:sold?String(r.L.teams[r.team][0]).slice(0,40):"-",
+    p_col:sold?r.L.teams[r.team][1]:"",p_num:I.num==null?"":String(I.num),p_usd:sold?Math.round(r.usd):0,p_sold:sold});
+  if(error)NOTE=/rate|busy/i.test(error.message||"")?"The leaderboard is busy right now — your next result will post.":"Couldn't post your result — try again in a minute.";
+  await loadBoard();loadShame();
 }
 (async()=>{
   localBoard();
@@ -911,13 +1138,12 @@ async function postBest(I){
   try{
     DB=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false}});
     const pid=playerId();if(pid)UID=await sha(pid);
-    await loadBoard();
-    if(S.best)postBest({name:S.best.name});
-    setInterval(loadBoard,30000);
+    await loadBoard();loadShame();
+    setInterval(()=>{loadBoard();loadShame()},30000);
   }catch(e){DB=null;localBoard()}
 })();
 
-drawLeagues();idle();drawCard();drawCareer();
+drawLeagues();idle();drawCard();drawCareer();drawSnd();
 }
 </script>
 </body>
