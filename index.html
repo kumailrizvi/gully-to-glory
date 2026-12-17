@@ -885,8 +885,8 @@ function renderFriends(rows,shared){
 }
 /* ---------- shared leaderboard (Supabase) ---------- */
 // Paste your Supabase details here (Project Settings → API).
-const SUPABASE_URL="https://hncinpfudtlkdunnpcdy.supabase.co";        // e.g. https://abcdxyz.supabase.co
-const SUPABASE_ANON_KEY="sb_publishable_WTlN0ggo-9dj4mDYhN215g_7DUyNfAH";   // the "anon public" key — safe to put in a web page
+const SUPABASE_URL="";        // e.g. https://abcdxyz.supabase.co
+const SUPABASE_ANON_KEY="";   // the "anon public" key — safe to put in a web page
 let NOTE="Leaderboard isn't connected yet, so this shows your own best sale on this device.";
 function playerId(){try{let v=localStorage.getItem("auctionNight.pid");if(!v){v=crypto.randomUUID();localStorage.setItem("auctionNight.pid",v)}return v}catch(e){return null}}
 async function sha(t){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
