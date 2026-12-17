@@ -363,15 +363,17 @@ pre,.scroll{overflow-x:auto}
 <style>
 .tabs{display:flex;gap:6px;margin:6px 0 12px;background:var(--line);padding:4px;border-radius:12px;width:max-content;max-width:100%}
 .tabs button{min-height:40px;padding:6px 16px;border:0;border-radius:9px;background:transparent;font-weight:700;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.lbbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:6px 0 12px}
+.lbbar .tabs{margin:0}
+.curtog button[aria-pressed=true],.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .banter{background:var(--pitch);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:12px;font-weight:600}
 .banter:empty{display:none}
 .sty{display:block;font-size:13px;color:var(--mute);font-weight:400}
 </style>
-      <div class="tabs" role="tablist"><button type="button" role="tab" id="tb_friends" aria-selected="true">Friends</button><button type="button" role="tab" id="tb_real" aria-selected="false">Real players</button><button type="button" role="tab" id="tb_shame" aria-selected="false">Hall of shame</button></div>
+      <div class="lbbar"><div class="tabs" role="tablist"><button type="button" role="tab" id="tb_friends" aria-selected="true">Friends</button><button type="button" role="tab" id="tb_real" aria-selected="false">Real players</button><button type="button" role="tab" id="tb_shame" aria-selected="false">Hall of shame</button></div><div class="tabs curtog" role="group" aria-label="Currency"><button type="button" id="cur_usd" aria-pressed="true">US$</button><button type="button" id="cur_local" aria-pressed="false">League currency</button></div></div>
       <p class="lede" style="margin-bottom:12px" id="lbLede">Everyone's best sale, in dollars.</p>
       <div class="banter" id="banter"></div>
-      <div class="board"><table class="stack"><thead><tr><th>#</th><th>Player</th><th>Best sale</th><th style="text-align:right">US$</th></tr></thead><tbody id="lb"><tr><td colspan="4">Loading the board…</td></tr></tbody></table></div>
+      <div class="board"><table class="stack"><thead><tr><th>#</th><th>Player</th><th>Best sale</th><th style="text-align:right" id="lbCurH">US$</th></tr></thead><tbody id="lb"><tr><td colspan="4">Loading the board…</td></tr></tbody></table></div>
       <p class="bnote" id="lbNote"></p>
     </div>
     <div>
@@ -427,7 +429,7 @@ const LG={
    fmt:v=>"US$"+Math.round(v)+"k",usd:v=>v*1000,inc:v=>v<50?2.5:5,
    tiers:[{n:"Marquee",min:82,base:120,cap:290,c:"#d9dde3",k:"#111"},{n:"Established",min:68,base:80,cap:180,c:"#5cc4f5",k:"#06263a"},{n:"Senior",min:54,base:40,cap:110,c:"#ffb81c",k:"#2a1c00"},{n:"Squad",min:38,base:10,cap:60,c:"#9aa5a0",k:"#111"}],
    record:{v:260,who:"Andre Fletcher"}},
- "sa20":{short:"SA20",sub:"Auction · Rand",home:"South Africa",model:"auction",cur:"rand",
+ "sa20":{short:"SA20",sub:"Auction · South African rand (R)",home:"South Africa",model:"auction",cur:"rand",
    teams:[["Pretoria Capitals","#1d4ed8","pretoria"],["Joburg Super Kings","#f9cd05","johannesburg|joburg"],["Durban's Super Giants","#00aeef","durban"],["MI Cape Town","#004ba0","cape town"],["Paarl Royals","#ea1a85","paarl"],["Sunrisers Eastern Cape","#f26522","gqeberha|port elizabeth"]],
    fmt:v=>v>=1000?"R"+tr(v/1000)+"m":"R"+Math.round(v)+"k",usd:v=>v*1000/17.5,inc:v=>v<1000?50:v<5000?100:250,
    tiers:[{n:"Headline",min:82,base:500,cap:18000,c:"#d9dde3",k:"#111"},{n:"Star",min:68,base:500,cap:6000,c:"#5cc4f5",k:"#06263a"},{n:"Squad",min:52,base:200,cap:2500,c:"#ffb81c",k:"#2a1c00"},{n:"Rookie",min:38,base:200,cap:800,c:"#9aa5a0",k:"#111"}],
@@ -713,7 +715,7 @@ function award(r,I){
   if(r.sold){
     S.sold++;S.earned+=r.usd;xp=40+Math.round(r.sc/2);
     if(!S.soldIn.includes(r.k))S.soldIn.push(r.k);
-    S.bestBy=S.bestBy||{};if(!S.bestBy[r.k]||r.usd>S.bestBy[r.k].usd)S.bestBy[r.k]={usd:r.usd,k:r.k,team:r.L.teams[r.team][0],name:I.name};
+    S.bestBy=S.bestBy||{};if(!S.bestBy[r.k]||r.usd>S.bestBy[r.k].usd)S.bestBy[r.k]={usd:r.usd,k:r.k,tier:r.tier.n,team:r.L.teams[r.team][0],name:I.name};
     if(!S.best||r.usd>S.best.usd)S.best={usd:r.usd,k:r.k,tier:r.tier.n,team:r.L.teams[r.team][0],col:r.L.teams[r.team][1],name:I.name,jn:I.jn,num:I.num};
     add("first");
     if(r.pool.length>=4)add("war");
@@ -723,7 +725,7 @@ function award(r,I){
     if(r.usd>=100000)add("six");
     if(S.soldIn.length>=3)add("globe");
     if(I.venue===3)add("indoor");
-    if(!S.worst||r.usd<S.worst.usd)S.worst={usd:r.usd,k:r.k,team:r.L.teams[r.team][0],name:I.name};
+    if(!S.worst||r.usd<S.worst.usd)S.worst={usd:r.usd,k:r.k,tier:r.tier.n,team:r.L.teams[r.team][0],name:I.name};
   }else{xp=15;if(!r.ban){add("thick");S.unsoldN=(S.unsoldN||0)+1}}
   if(r.tw){xp+=20;add("twist")}
   if(r.ev&&r.ev[0]==="viral")add("viral");
@@ -1053,20 +1055,25 @@ let FR={rows:[],shared:false},TAB="friends";
 function drawBoard(rows,shared){FR={rows,shared};renderBoard()}
 ["friends","real","shame"].forEach(t=>$("tb_"+t).addEventListener("click",()=>{TAB=t;["friends","real","shame"].forEach(x=>$("tb_"+x).setAttribute("aria-selected",x===t));renderBoard()}));
 const usdS=v=>"$"+Math.round(v).toLocaleString();
+let CURM=S.cur==="local"?"local":"usd";
+function localOf(k,tier,usd){let L=LG[k];if(!L)return usdS(usd);if(L.ovs&&/^Overseas/.test(tier||""))L=Object.assign({},L,L.ovs);return L.fmt(usd/L.usd(1))}
+function money(k,tier,usd){return CURM==="usd"?usdS(usd):localOf(k,tier,usd)}
+function drawCurTog(){["usd","local"].forEach(m=>$("cur_"+m).setAttribute("aria-pressed",CURM===m));$("lbCurH").textContent=CURM==="usd"?"US$":"Price"}
+["usd","local"].forEach(m=>$("cur_"+m).addEventListener("click",()=>{CURM=m;S.cur=m;save();drawCurTog();renderBoard()}));
 function renderBoard(){
   if(TAB==="real")return renderReal();
   if(TAB==="shame")return renderShame();
-  $("lbLede").textContent="Everyone's best sale, in dollars.";$("banter").textContent="";
+  $("lbLede").textContent=CURM==="usd"?"Everyone's best sale, in dollars.":"Everyone's best sale in its league's currency, ranked by dollar value.";$("banter").textContent="";
   return renderFriends(FR.rows,FR.shared);
 }
 function renderReal(){
   const g=GRP(cur),gn=GNAME[g];
   $("lbLede").textContent=`The biggest real ${gn} signings, with you slotted in. Switch league at the top to see another list.`;
   const mine=Object.entries(S.bestBy||{}).filter(([k])=>GRP(k)===g).map(([,v])=>v).sort((x,y)=>y.usd-x.usd)[0];
-  const me=mine?{name:(mine.name||"You")+" (you)",lg:LG[mine.k]?.short||"",team:mine.team,deal:"Your best "+gn+" sale",usd:mine.usd,sty:"Your player card",me:true}:null;
+  const me=mine?{name:(mine.name||"You")+" (you)",lg:LG[mine.k]?.short||"",team:mine.team,deal:"Your best "+gn+" sale",loc:localOf(mine.k,mine.tier,mine.usd),usd:mine.usd,sty:"Your player card",me:true}:null;
   const pool=REAL.filter(r=>r.g===g),sold=pool.filter(r=>r.usd>0),uns=pool.filter(r=>!r.usd);
   const list=[...sold,...(me?[me]:[])].sort((a,b)=>b.usd-a.usd).concat(uns);
-  $("lb").innerHTML=list.map((r,i)=>`<tr class="${r.me?"me":""}"><td class="rk">${r.usd?i+1:"–"}</td><td><b>${esc(r.name)}</b><span class="sty">${esc(r.sty)}</span></td><td>${esc(r.lg)} · ${esc(r.team)}<span class="sty">${esc(r.deal||"")}</span></td><td class="r">${r.usd?usdS(r.usd):"Unsold"}</td></tr>`).join("");
+  $("lb").innerHTML=list.map((r,i)=>`<tr class="${r.me?"me":""}"><td class="rk">${r.usd?i+1:"–"}</td><td><b>${esc(r.name)}</b><span class="sty">${esc(r.sty)}</span></td><td>${esc(r.lg)} · ${esc(r.team)}<span class="sty">${esc(r.deal||"")}</span></td><td class="r">${r.usd?esc(CURM==="usd"?usdS(r.usd):(r.me?r.loc:r.deal.replace(/^Retained · /,"").replace(/ \((draft|RTM)\)$/,""))):"Unsold"}</td></tr>`).join("");
   let b;
   const unsNames=uns.map(r=>r.name).join(" and ");
   if(!me)b=`Go under the hammer in the ${gn} first, then see who you'd out-earn.${unsNames?` Even ${unsNames} went unsold, so no pressure.`:""}`;
@@ -1085,17 +1092,17 @@ function renderShame(){
   const head=t=>`<tr><td colspan="4" style="font-family:'Barlow Condensed';font-weight:800;font-size:20px;padding-top:16px">${t}</td></tr>`;
   if(SH){
     const u=SH.unsold.map((r,i)=>row(i+1,r.name,`${r.plays} auctions played`,`${r.unsold}× unsold`,r.pub===UID)).join("")||`<tr><td colspan="4">Nobody's gone unsold yet.</td></tr>`;
-    const c=SH.cheap.map((r,i)=>row(i+1,r.name,`${LG[r.worst_league]?.short||""} · ${r.worst_team||""}`,usdS(r.worst_usd),r.pub===UID)).join("")||`<tr><td colspan="4">No sales yet.</td></tr>`;
+    const c=SH.cheap.map((r,i)=>row(i+1,r.name,`${LG[r.worst_league]?.short||""} · ${r.worst_team||""}`,money(r.worst_league,"",r.worst_usd),r.pub===UID)).join("")||`<tr><td colspan="4">No sales yet.</td></tr>`;
     $("lb").innerHTML=head("Most times unsold")+u+head("Cheapest sales")+c;
     $("lbNote").textContent="Shared with everyone who opens this page.";
   }else{
-    $("lb").innerHTML=head("Your record")+row("–","Times unsold","Across every league",`${S.unsoldN||0}×`,true)+row("–","Cheapest sale",S.worst?`${LG[S.worst.k]?.short||""} · ${S.worst.team}`:"No sales yet",S.worst?usdS(S.worst.usd):"—",true);
+    $("lb").innerHTML=head("Your record")+row("–","Times unsold","Across every league",`${S.unsoldN||0}×`,true)+row("–","Cheapest sale",S.worst?`${LG[S.worst.k]?.short||""} · ${S.worst.team}`:"No sales yet",S.worst?money(S.worst.k,S.worst.tier,S.worst.usd):"—",true);
     $("lbNote").textContent="The shared hall of shame isn't available here, so this shows your own record on this device.";
   }
 }
 function renderFriends(rows,shared){
   rows=rows.filter(r=>r&&typeof r.usd==="number"&&r.usd>0).sort((a,b)=>b.usd-a.usd).slice(0,50);
-  $("lb").innerHTML=rows.length?rows.map((r,i)=>`<tr class="${r.uid&&r.uid===UID?"me":""}"><td class="rk">${i+1}</td><td><span style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px 7px 4px 4px;background:${/^#[0-9a-f]{6}$/i.test(r.col||"")?r.col:"#3a4a42"};color:#fff;font-family:'Barlow Condensed';font-weight:800;margin-right:8px;vertical-align:middle;text-shadow:0 1px 2px #000">${/^\d{1,3}$/.test(String(r.num??""))?r.num:""}</span><b>${esc(r.name)}</b></td><td>${esc(LG[r.k]?.short||"")} · ${esc(r.tier)} · ${esc(r.team)}</td><td class="r">$${Math.round(r.usd).toLocaleString()}</td></tr>`).join(""):`<tr><td colspan="4">No sales yet. Be the first name on the board.</td></tr>`;
+  $("lb").innerHTML=rows.length?rows.map((r,i)=>`<tr class="${r.uid&&r.uid===UID?"me":""}"><td class="rk">${i+1}</td><td><span style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px 7px 4px 4px;background:${/^#[0-9a-f]{6}$/i.test(r.col||"")?r.col:"#3a4a42"};color:#fff;font-family:'Barlow Condensed';font-weight:800;margin-right:8px;vertical-align:middle;text-shadow:0 1px 2px #000">${/^\d{1,3}$/.test(String(r.num??""))?r.num:""}</span><b>${esc(r.name)}</b></td><td>${esc(LG[r.k]?.short||"")} · ${esc(r.tier)} · ${esc(r.team)}</td><td class="r">${esc(money(r.k,r.tier,r.usd))}</td></tr>`).join(""):`<tr><td colspan="4">No sales yet. Be the first name on the board.</td></tr>`;
   $("lbNote").textContent=shared?"Shared with everyone who opens this page.":NOTE;
 }
 /* ---------- shared leaderboard (Supabase) ---------- */
@@ -1143,7 +1150,7 @@ async function postResult(r,I){
   }catch(e){DB=null;localBoard()}
 })();
 
-drawLeagues();idle();drawCard();drawCareer();drawSnd();
+drawLeagues();idle();drawCard();drawCareer();drawSnd();drawCurTog();
 }
 </script>
 </body>
